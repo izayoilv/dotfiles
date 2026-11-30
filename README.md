@@ -150,10 +150,11 @@ Gradle is not installed globally; use `./gradlew` in projects. The shell uses Pr
 - Perl: `./install-plenv.sh` (plenv + Neovim::Ext). Defaults to system Perl
   (latest stable); pass `--build` to compile a separate version.
 - Python: `./install-uv-python.sh` (uv-managed venv + pynvim for nvim).
-- Android: `./install-android.sh` installs the standalone Android CLI
-  (`~/.android/bin/android`, replaces the deprecated `sdkmanager`) and the SDK
-  packages used by kotlin-starter (`platform-tools`, `platforms;android-37.0`,
-  `build-tools;37.0.0`) into `~/Android/Sdk`.
+- Android: `./install-android.sh` installs/updates the standalone Android CLI
+  (`~/.android/bin/android`) and platform-tools, accepts SDK licenses, and
+  leaves platform/build-tools to AGP. Gradle downloads the exact packages from
+  each project's `compileSdk`/`buildToolsVersion` via
+  `android.builder.sdkDownload`. SDK root: `~/Android/Sdk`.
 
 ## LaTeX
 
