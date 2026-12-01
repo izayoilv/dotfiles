@@ -268,6 +268,15 @@ return {
             },
         })
 
+        -- nixd comes from Determinate Nix (install-nix.sh), not Mason.
+        vim.lsp.config("nixd", {
+            settings = {
+                nixd = {
+                    formatting = { command = { "nixfmt" } },
+                },
+            },
+        })
+
         -- C# LSP selection: omnisharp for Unity projects, csharp_ls for general .NET.
         -- Both are registered but only one activates per project (via root_dir),
         -- avoiding duplicate diagnostics/completions.
@@ -324,6 +333,7 @@ return {
             "taplo",
             "dockerls",
             "lemminx",
+            "nixd",
             "omnisharp",
             "csharp_ls",
         })

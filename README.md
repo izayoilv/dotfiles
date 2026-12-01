@@ -50,6 +50,7 @@ dotfiles/
 ├── install-uv-python.sh     # uv-managed Python + pynvim venv for nvim
 ├── install.sh               # Symlink installer
 ├── install-maintenance.sh   # Installs the matching maintenance script
+├── install-nix.sh            # Determinate Nix + NixOS dev tools
 ├── install-packages.sh      # Bun global CLI installer
 ├── install-proto.sh         # Proto toolchain installer
 ├── install-tinytex.sh       # TinyTeX (TeX Live 2026) installer
@@ -155,6 +156,12 @@ Gradle is not installed globally; use `./gradlew` in projects. The shell uses Pr
   leaves platform/build-tools to AGP. Gradle downloads the exact packages from
   each project's `compileSdk`/`buildToolsVersion` via
   `android.builder.sdkDownload`. SDK root: `~/Android/Sdk`.
+- Nix: `./install-nix.sh` installs Determinate Nix (multi-user, SELinux/OSTree
+  aware) and the NixOS 26.05 toolchain: `deploy-rs`, `nixos-anywhere`,
+  `nixos-generators`, `nixd`, `nixfmt`, `statix`, `deadnix`,
+  `nix-output-monitor`, `nvd`, `nix-tree`, `nix-du`, `cachix`, `sops`, `age`,
+  `ssh-to-age`, `manix`, and `nix-init`. This is the dev environment for
+  `~/github-projects/tokojojo-pos-os`.
 
 ## LaTeX
 
@@ -219,6 +226,7 @@ sudo ./install-maintenance.sh
 ./install-uv-python.sh
 ./install-dotnet.sh
 ./install-android.sh
+./install-nix.sh
 ```
 
 The `install.sh` script creates symlinks from `~/.config/` and `$HOME` to the repo. Existing real files/directories are moved to `~/.dotfiles-backup/<timestamp>/` instead of being deleted. Re-run after updates.

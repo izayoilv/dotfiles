@@ -24,6 +24,7 @@ add_to_path "$HOME/.plenv/bin"
 add_to_path "$HOME/perl5/bin"
 add_to_path "$HOME/.dotnet"
 add_to_path "$HOME/.dotnet/tools"
+add_to_path "$HOME/.nix-profile/bin"
 if [ -x "$HOME/.plenv/bin/plenv" ]; then
     eval "$("$HOME/.plenv/bin/plenv" init -)"
 fi
@@ -48,6 +49,10 @@ export BERG_BASE_URL="codeberg.org"
 export PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright"
 export KUBECONFIG="$HOME/.kube/config"
 export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ssh-agent.socket"
+
+if [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+    . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+fi
 
 if [[ $- == *i* ]] && command -v fastfetch >/dev/null 2>&1; then
     fastfetch

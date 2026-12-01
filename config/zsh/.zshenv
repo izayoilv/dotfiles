@@ -4,6 +4,7 @@ path=(
     "$HOME/.proto/bin"
     "$HOME/.cargo/bin"
     "$HOME/.local/bin"
+    "$HOME/.nix-profile/bin"
     "$HOME/.android/bin"
     "$HOME/go/bin"
     "$HOME/.bun/bin"
@@ -37,4 +38,8 @@ if [ -L "$HOME/.proto/bin/java" ]; then
     _java_bin="$(readlink -f "$HOME/.proto/bin/java")"
     export JAVA_HOME="${_java_bin%/bin/java}"
     unset _java_bin
+fi
+
+if [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+    . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 fi
