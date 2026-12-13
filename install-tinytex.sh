@@ -22,7 +22,7 @@ done
 
 [ "$(uname -s)" = "Linux" ] && [ "$(uname -m)" = "x86_64" ] || die "supported platform: Linux x86_64"
 
-if ! ldconfig -p 2>/dev/null | grep -q 'libcrypt.so.1' \
+if ! grep -q 'libcrypt.so.1' < <(ldconfig -p 2>/dev/null) \
     && [ ! -e /lib64/libcrypt.so.1 ] \
     && [ ! -e /usr/lib64/libcrypt.so.1 ]; then
     die "TinyTeX's biber requires libcrypt.so.1; run: sudo dnf install libxcrypt-compat"
@@ -64,6 +64,7 @@ if ! "$TINYTEX_BIN/tlmgr" install \
     collection-fontsrecommended \
     babel \
     babel-english \
+    babel-indonesian \
     biblatex \
     biblatex-apa \
     biber \
@@ -72,12 +73,17 @@ if ! "$TINYTEX_BIN/tlmgr" install \
     csquotes \
     enumitem \
     environ \
+    figureversions \
+    fontaxes \
     fontspec \
+    framed \
     geometry \
     graphics \
     hyperref \
+    inconsolata \
     latexmk \
     lastpage \
+    lato \
     ltablex \
     makecell \
     microtype \
@@ -89,6 +95,8 @@ if ! "$TINYTEX_BIN/tlmgr" install \
     titlesec \
     trimspaces \
     unicode-math \
+    upquote \
+    xetex \
     xltabular; then
     echo "tlmgr post-install hook failed; rebuilding the LuaLaTeX format..."
 fi
@@ -98,12 +106,13 @@ if ! "$TINYTEX_BIN/fmtutil-sys" --byfmt lualatex >"$TMP_DIR/fmtutil.log" 2>&1; t
     die "failed to build the LuaLaTeX format"
 fi
 
-for pkg in apa.bbx csquotes.sty ltablex.sty titlesec.sty unicode-math.sty xltabular.sty enumitem.sty; do
+for pkg in apa.bbx csquotes.sty ltablex.sty titlesec.sty unicode-math.sty xltabular.sty enumitem.sty indonesian.ldf lato.sty inconsolata.sty upquote.sty; do
     [ -n "$("$TINYTEX_BIN/kpsewhich" "$pkg")" ] || die "missing TeX package: $pkg"
 done
 
 "$TINYTEX_BIN/tlmgr" --version | head -n 2
 "$TINYTEX_BIN/lualatex" --version | head -n 1
+"$TINYTEX_BIN/xelatex" --version | head -n 1
 "$TINYTEX_BIN/latexmk" -v | head -n 1
 "$TINYTEX_BIN/biber" --version | head -n 1
 

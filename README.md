@@ -33,9 +33,10 @@ dotfiles/
 │   ├── sheldon/             # Sheldon (zsh plugin manager)
 │   ├── starship/            # Starship prompt
 │   ├── fastfetch/           # System info
+│   ├── fontconfig/          # Nerd monospace + Noto UI defaults
 │   ├── bat/                 # bat config (Kanagawa theme installed separately)
 │   └── ghostty/             # Ghostty terminal
-├── packages/                # Bun global CLI inventory
+├── packages/                # Bun + Flatpak inventories
 ├── scripts/                 # Host maintenance scripts
 │   ├── maintenance-atomic   # Fedora Atomic (rpm-ostree)
 │   ├── maintenance-workstation
@@ -46,6 +47,8 @@ dotfiles/
 ├── install-brew.sh          # Homebrew bootstrap + brew bundle
 ├── install-dotnet.sh        # .NET SDK + csharp-ls (official script, user-space)
 ├── install-fonts.sh         # JetBrainsMono Nerd Font installer
+├── install-corefonts.sh     # Microsoft Core Fonts (user-space, checksummed)
+├── install-flatpaks.sh      # User-level Flathub applications
 ├── install-plenv.sh         # plenv (Perl) + Neovim::Ext installer
 ├── install-uv-python.sh     # uv-managed Python + pynvim venv for nvim
 ├── install.sh               # Symlink installer
@@ -72,6 +75,7 @@ dotfiles/
 | **sheldon**   | Lightweight zsh plugin manager configuration                                                                                                                                                                         |
 | **starship**  | Cross-shell prompt with Kanagawa colors                                                                                                                                                                              |
 | **fastfetch** | System info display                                                                                                                                                                                                  |
+| **fontconfig** | `monospace` prefers JetBrainsMono Nerd Font; `sans-serif`/`serif` stay Noto; Microsoft Core Fonts remain opt-in                                                                                                      |
 | **bat**       | Kanagawa theme from [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim) (installed by `install-bat.sh`), auto paging, italic comments                                                                         |
 | **ghostty**   | Fast terminal emulator                                                                                                                                                                                               |
 
@@ -156,6 +160,17 @@ Gradle is not installed globally; use `./gradlew` in projects. The shell uses Pr
   each project's `compileSdk`/`buildToolsVersion` via
   `android.builder.sdkDownload`. SDK root: `~/Android/Sdk`.
 
+## Fonts
+
+- `./install-fonts.sh` installs the latest JetBrainsMono Nerd Font into
+  `~/.local/share/fonts`.
+- `./install-corefonts.sh` installs the Microsoft Core Fonts for the Web pack
+  into `~/.local/share/fonts/corefonts` (user-space, checksummed). It requires
+  `7z` and `fontconfig`. Times New Roman, Arial, Courier New, Verdana, Georgia,
+  and the rest are available explicitly; they do not replace the generic
+  defaults. `config/fontconfig/fonts.conf` keeps `monospace` on
+  JetBrainsMono Nerd Font and `sans-serif`/`serif` on Noto.
+
 ## LaTeX
 
 `install-tinytex.sh` installs TinyTeX v2026.11 (TeX Live 2026) into `~/.TinyTeX` and the LuaLaTeX, biblatex-apa, biber, and latexmk packages used by the paper and resume. Build documents with `latexmk` as usual.
@@ -179,6 +194,9 @@ Manage packages with:
 
 ## Desktop (COSMIC)
 
+- User-level Flatpak applications are listed in
+  `packages/flatpak-apps.txt`; install or reconcile them with
+  `./install-flatpaks.sh`.
 - COSMIC desktop theme: a community Kanagawa theme is available at
   https://cosmic-themes.org/103/ — download the `.ron` file and import it via
   COSMIC Settings → Desktop → Appearance → Import. Ghostty, Neovim, and
@@ -215,6 +233,8 @@ sudo ./install-maintenance.sh
 ./install-brew.sh
 ./install-bat.sh
 ./install-fonts.sh
+./install-corefonts.sh
+./install-flatpaks.sh
 ./install-plenv.sh
 ./install-uv-python.sh
 ./install-dotnet.sh

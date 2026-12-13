@@ -1,0 +1,10 @@
+# User-level Flatpak applications (Flathub)
+com.discordapp.Discord
+com.github.IsmaelMartinez.teams_for_linux
+com.github.tchx84.Flatseal
+com.tencent.WeChat
+com.valvesoftware.Steam
+io.github.benjamimgois.goverlay
+net.davidotek.pupgui2
+org.chromium.Chromium
+org.libreoffice.LibreOffice
