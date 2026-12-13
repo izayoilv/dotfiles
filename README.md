@@ -216,9 +216,11 @@ Manage packages with:
 
 ## OpenCode
 
-`config/opencode/` holds the repo-managed config: `opencode.json`, `cli.json`, `agents/`, `commands/`, `skills/`, and `instructions/`. Runtime data stays local in `~/.config/opencode/` and is not tracked: `service.json`, `memory/`, `specs/`, `plans/`, and `projects/`.
+`config/opencode/` holds the repo-managed config: `opencode.json`, `cli.json`, `agents/`, `commands/`, `skills/`, `plugins/`, and `instructions/`. Runtime data stays local in `~/.config/opencode/` and is not tracked: `service.json`, `memory/`, `specs/`, `plans/`, and `projects/`.
 
 `cli.json` is copied rather than linked because the terminal client rewrites it; re-copy it after changing TUI settings. `opencode.json` is rendered from a template (`@HOME@` is replaced with `$HOME`) rather than linked, so it works on any username; re-run `./install.sh` after editing it.
+
+`plugins/permissions-audit` adds `/permissions-audit` (alias `/perms`): a local TUI view of saved “Allow always” rules. It lists the current project first, filters by project/action/resource, flags broad rules, and can revoke a selected rule without invoking a model.
 
 ## Installation
 

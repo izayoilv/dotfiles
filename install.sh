@@ -72,6 +72,7 @@ copy "$DOTFILES_DIR/config/opencode/cli.json"        "$HOME/.config/opencode/cli
 link "$DOTFILES_DIR/config/opencode/agents"          "$HOME/.config/opencode/agents"
 link "$DOTFILES_DIR/config/opencode/commands"        "$HOME/.config/opencode/commands"
 link "$DOTFILES_DIR/config/opencode/skills"          "$HOME/.config/opencode/skills"
+link "$DOTFILES_DIR/config/opencode/plugins"         "$HOME/.config/opencode/plugins"
 link "$DOTFILES_DIR/config/opencode/instructions"    "$HOME/.config/opencode/instructions"
 
 echo "Dotfiles installed successfully."
