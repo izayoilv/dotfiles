@@ -220,7 +220,7 @@ Manage packages with:
 
 `cli.json` is copied rather than linked because the terminal client rewrites it; re-copy it after changing TUI settings. `opencode.json` is rendered from a template (`@HOME@` is replaced with `$HOME`) rather than linked, so it works on any username; re-run `./install.sh` after editing it.
 
-`plugins/permissions-audit` adds `/permissions-audit` (alias `/perms`): a local TUI view of saved “Allow always” rules. It lists the current project first, filters by project/action/resource, flags broad rules, and can revoke a selected rule without invoking a model.
+`plugins/permissions-audit` adds `/permissions-audit` (alias `/perms`): a local TUI view of saved “Allow always” rules. By default it is scoped to the current session’s project; `/perms all` shows every project. It filters by project/action/resource, flags broad rules, and can revoke a selected rule without invoking a model.
 
 ## Installation
 

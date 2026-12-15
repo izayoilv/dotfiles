@@ -18,16 +18,22 @@ export default Plugin.define({
           title: "Audit saved permissions",
           group: "Permissions",
           palette: true,
-          slash: { name: "permissions-audit", aliases: ["perms"] },
-          run: async () => {
+          slash: { name: "permissions-audit", aliases: ["perms"], arguments: true },
+          run: async (input) => {
+            const route = context.ui.router.current()
+            const session = route.type === "session" ? context.data.session.get(route.sessionID) : undefined
             const projectList = await context.client.project.list({ archived: true })
             const projects = new Map(projectList.map((project) => [project.id, project]))
             const directory = (context.location ?? context.data.location.default()).directory ?? ""
-            const current = [...projects.values()].find(
-              (project) =>
-                directory === project.canonical ||
-                (directory !== "" && directory.startsWith(project.canonical + "/")),
-            )
+            const current = session?.projectID
+              ? projects.get(session.projectID)
+              : [...projects.values()].find(
+                  (project) =>
+                    directory === project.canonical ||
+                    (directory !== "" && directory.startsWith(project.canonical + "/")),
+                )
+            const currentProjectID = session?.projectID ?? current?.id
+            const all = (input ?? "").trim().toLowerCase() === "all"
 
             const label = (projectID: string) => {
               const project = projects.get(projectID)
@@ -35,6 +41,14 @@ export default Plugin.define({
                 ? `${project.name || project.canonical}${project.id === current?.id ? " (current)" : ""}`
                 : projectID
             }
+
+            const scope = all
+              ? "all projects"
+              : session?.title
+                ? session.title
+                : currentProjectID
+                  ? label(currentProjectID)
+                  : "current project"
 
             const listAll = async () => {
               const results = await Promise.allSettled(
@@ -45,8 +59,13 @@ export default Plugin.define({
               return results.flatMap((result) => (result.status === "fulfilled" ? result.value : []))
             }
 
+            const loadSaved = async () => {
+              if (all || !currentProjectID) return listAll()
+              return context.client.permission.saved.list({ projectID: currentProjectID })
+            }
+
             while (true) {
-              const saved = await listAll()
+              const saved = await loadSaved()
               const rows = saved.toSorted(
                 (left, right) =>
                   Number(right.projectID === current?.id) - Number(left.projectID === current?.id) ||
@@ -61,8 +80,8 @@ export default Plugin.define({
               }
 
               const selected = await context.ui.dialog.select({
-                title: `Saved permissions (${rows.length})`,
-                placeholder: "Filter by project, action or resource",
+                title: `Saved permissions (${rows.length}) — ${scope}`,
+                placeholder: all ? "Filter by project, action or resource" : "Filter by action or resource",
                 options: rows.map((row) => ({
                   title: `${risky(row.action, row.resource) ? "⚠ " : ""}${row.action}: ${row.resource}`,
                   value: row.id,
