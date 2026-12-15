@@ -20,8 +20,8 @@ export default Plugin.define({
           palette: true,
           slash: { name: "permissions-audit", aliases: ["perms"] },
           run: async () => {
-            await context.data.project.sync()
-            const projects = new Map(context.data.project.list().map((project) => [project.id, project]))
+            const projectList = await context.client.project.list({ archived: true })
+            const projects = new Map(projectList.map((project) => [project.id, project]))
             const directory = (context.location ?? context.data.location.default()).directory ?? ""
             const current = [...projects.values()].find(
               (project) =>
@@ -36,8 +36,17 @@ export default Plugin.define({
                 : projectID
             }
 
+            const listAll = async () => {
+              const results = await Promise.allSettled(
+                [...projects.values()].map((project) =>
+                  context.client.permission.saved.list({ projectID: project.id }),
+                ),
+              )
+              return results.flatMap((result) => (result.status === "fulfilled" ? result.value : []))
+            }
+
             while (true) {
-              const saved = await context.client.permission.saved.list()
+              const saved = await listAll()
               const rows = saved.toSorted(
                 (left, right) =>
                   Number(right.projectID === current?.id) - Number(left.projectID === current?.id) ||
