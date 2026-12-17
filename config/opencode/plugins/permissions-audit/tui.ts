@@ -42,6 +42,13 @@ export default Plugin.define({
                 : projectID
             }
 
+            const shortLabel = (projectID: string) => {
+              const project = projects.get(projectID)
+              if (!project) return projectID
+              const basename = project.canonical.split("/").filter(Boolean).pop()
+              return project.name || basename || project.canonical
+            }
+
             const scope = all
               ? "all projects"
               : session?.title
@@ -85,7 +92,7 @@ export default Plugin.define({
                 options: rows.map((row) => ({
                   title: `${risky(row.action, row.resource) ? "⚠ " : ""}${row.action}: ${row.resource}`,
                   value: row.id,
-                  category: label(row.projectID),
+                  category: all ? shortLabel(row.projectID) : undefined,
                   description: `created ${new Date(row.time.created).toISOString().slice(0, 10)}`,
                 })),
                 search: (query, options) => {
